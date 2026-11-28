@@ -37,8 +37,14 @@ class MainActivity : Activity() {
             override fun onDenied() = show("You declined the request.")
             override fun onExpired() = show("The request expired.")
             override fun onError(error: Exception) = show("Snaply error: ${error.message}")
+            override fun onLiveView(active: Boolean) = show(if (active) "Support is watching this screen live." else "Live view ended.")
             override fun onLiveEnded(session: LiveSession) = show("Live session ended.")
         })
+
+        //    Is support watching or driving the app right now? Ask before anything you would rather not
+        //    show or do meanwhile (SDK 2.47.0 and later; safe from any thread):
+        //
+        //      if (Snaply.isLiveViewActive || Snaply.isRemoteControlActive) { /* hold it back */ }
 
         // 2. Initialise with YOUR key from the Snaply console (Products → your product → API key).
         //    `user` is optional: pass it when you know who this is, and call Snaply.identify(...)

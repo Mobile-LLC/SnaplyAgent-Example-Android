@@ -31,7 +31,7 @@ One dependency, from Maven Central. No credentials, no extra repository:
 
 ```kotlin
 dependencies {
-    implementation("com.snaplyagent:agent:2.46.2")
+    implementation("com.snaplyagent:agent:2.47.0")
 }
 ```
 
