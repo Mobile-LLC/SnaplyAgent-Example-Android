@@ -4,8 +4,8 @@ A complete, runnable integration of the Snaply Agent Android SDK. Clone it, drop
 
 The whole integration is in
 [`MainActivity.kt`](app/src/main/java/com/example/snaplyexample/MainActivity.kt) — around a dozen
-lines of it. Everything else on screen is a fake food-delivery order, there so the SDK has something
-realistic to capture.
+lines for the basics, then one button per further feature (identify, language, Messages, support code,
+stop…). The order on screen is fake, there so the SDK has something realistic to capture.
 
 ## Run it
 
@@ -60,8 +60,10 @@ The box is painted **on the device, before the image is encoded**, so the underl
 leave the phone. It is not a blur applied on the server, and there is no version of the frame that
 contains the real content.
 
-One current limit: redaction walks the Android **View** tree. Jetpack Compose draws into a single
-view, so per-composable redaction is not covered yet.
+The main screen is drawn with Android **Views** and hides a view with `snaplyRedact()`. For Jetpack
+Compose, add the `agent-compose` artifact and use `Modifier.snaplyRedact()`: the button "A Compose
+screen" opens `ComposeActivity`, which hides two of its three lines that way. The look of the box is
+`Snaply.setRedactionStyle(...)`.
 
 ## What the SDK does and does not capture
 
@@ -73,8 +75,10 @@ view, so per-composable redaction is not covered yet.
 
 ## Permissions
 
-None to declare. The SDK's own manifest contributes `INTERNET` and `ACCESS_NETWORK_STATE`, and the
-manifest merger adds them to your app.
+None to declare in your own manifest. The SDK's own manifest contributes `INTERNET` and `ACCESS_NETWORK_STATE`, and the
+manifest merger adds them to your app. The `agent-whole-screen` add-on, which this example includes,
+also contributes a media-projection foreground service and its permissions; an app that ships it
+declares that service type to Google Play. Leave the artifact out if you do not need whole-screen live view.
 
 ## Identifying your users
 
